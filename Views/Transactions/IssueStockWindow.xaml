@@ -1,0 +1,123 @@
+<Window x:Class="EmbassyStockRegister.Views.Transactions.IssueStockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Issue Stock OUT"
+        Width="600" Height="580"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- Header -->
+            <RowDefinition Height="*" />     <!-- Form -->
+            <RowDefinition Height="Auto" />  <!-- Buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="20,14">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF9933" Offset="0" />
+                    <GradientStop Color="#E65100" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="↩ Issue Stock OUT" FontSize="18" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Record stock issued / consumed / used" FontSize="12" Foreground="#FFE0B2" />
+            </StackPanel>
+        </Border>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,16,24,16">
+
+                <!-- Item Selection -->
+                <TextBlock Text="ITEM" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="cmbItem" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="ItemName"
+                          SelectedValuePath="ItemID"
+                          SelectionChanged="CmbItem_SelectionChanged" />
+
+                <!-- Current Stock Info Card -->
+                <Border x:Name="StockInfoCard" Background="#FFF8E1" CornerRadius="8"
+                        Padding="14,10" Margin="0,8,0,8" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="txtItemInfo" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="#E65100" />
+                            <TextBlock x:Name="txtLocationInfo" FontSize="11" Foreground="#888888" />
+                        </StackPanel>
+                        <Border Grid.Column="1" CornerRadius="8" Padding="12,6"
+                                x:Name="StockQtyBadge">
+                            <TextBlock x:Name="txtCurrentQty" FontSize="18" FontWeight="Bold" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Quantity -->
+                <TextBlock Text="QUANTITY TO ISSUE" Style="{StaticResource FieldLabel}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtQuantity" Style="{StaticResource ModernTextBox}"
+                             Grid.Column="0" Text="1"
+                             PreviewTextInput="NumberOnly_PreviewTextInput"
+                             TextChanged="TxtQuantity_TextChanged"
+                             Margin="0,0,8,0" />
+                    <TextBlock x:Name="txtUOMLabel" Grid.Column="1"
+                               VerticalAlignment="Center" FontSize="14" Foreground="#666666" />
+                </Grid>
+
+                <!-- Warning if qty exceeds stock -->
+                <Border x:Name="WarningPanel" Background="#FFF3E0" CornerRadius="8"
+                        Padding="12,8" Margin="0,6,0,0" Visibility="Collapsed">
+                    <TextBlock x:Name="txtWarning" Foreground="#E65100" FontSize="12"
+                               FontWeight="SemiBold" TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Issued to Person -->
+                <TextBlock Text="ISSUED TO (PERSON)" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="cmbPerson" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="FullName"
+                          SelectedValuePath="PersonID" />
+
+                <!-- From Location -->
+                <TextBlock Text="ISSUED FROM (LOCATION)" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="cmbLocation" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="LocationName"
+                          SelectedValuePath="LocationID" />
+
+                <!-- Transaction Date -->
+                <TextBlock Text="ISSUE DATE" Style="{StaticResource FieldLabel}" />
+                <DatePicker x:Name="dpTransactionDate" Style="{StaticResource ModernDatePicker}"
+                            SelectedDate="{x:Static sys:DateTime.Today}"
+                            xmlns:sys="clr-namespace:System;assembly=mscorlib" />
+
+                <!-- Purpose / Remarks -->
+                <TextBlock Text="PURPOSE / REMARKS" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="txtRemarks" Style="{StaticResource ModernTextBox}"
+                         Height="70" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Border Grid.Row="2" Background="#F5F5F5" Padding="24,12"
+                BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="❌ Cancel" Style="{StaticResource DangerButton}"
+                        Click="BtnCancel_Click" />
+                <Button Content="✅ Save Stock OUT" Style="{StaticResource PrimaryButton}"
+                        Click="BtnSave_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

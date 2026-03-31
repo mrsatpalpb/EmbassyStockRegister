@@ -1,0 +1,146 @@
+<Window x:Class="EmbassyStockRegister.Views.Transactions.AddStockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Add Stock IN"
+        Width="600" Height="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />  <!-- Header -->
+            <RowDefinition Height="*" />     <!-- Form -->
+            <RowDefinition Height="Auto" />  <!-- Buttons -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Padding="20,14">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#138808" Offset="0" />
+                    <GradientStop Color="#1B5E20" Offset="1" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel>
+                <TextBlock Text="➕ Add Stock IN" FontSize="18" FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Record stock received / purchased" FontSize="12" Foreground="#A5D6A7" />
+            </StackPanel>
+        </Border>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0">
+            <StackPanel Margin="24,16,24,16">
+
+                <!-- Item Selection -->
+                <TextBlock Text="ITEM" Style="{StaticResource FieldLabel}" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="cmbItem" Grid.Column="0"
+                              Style="{StaticResource ModernComboBox}"
+                              DisplayMemberPath="ItemName"
+                              SelectedValuePath="ItemID"
+                              SelectionChanged="CmbItem_SelectionChanged"
+                              Margin="0,0,8,0" />
+                    <Button Grid.Column="1" Content="🔍 Search"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="BtnSearchItem_Click" />
+                </Grid>
+
+                <!-- Current Stock Info -->
+                <Border x:Name="CurrentStockPanel" Background="#E8F5E9" CornerRadius="8"
+                        Padding="12,8" Margin="0,8,0,0" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="txtCurrentItem" FontSize="13" FontWeight="SemiBold"
+                                   Foreground="#1B5E20" VerticalAlignment="Center" />
+                        <TextBlock x:Name="txtCurrentBalance" Grid.Column="1" FontSize="13"
+                                   Foreground="#1B5E20" FontWeight="Bold" VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Barcode -->
+                <TextBlock Text="BARCODE" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="txtBarcode" Style="{StaticResource ModernTextBox}"
+                         IsReadOnly="True" Background="#F5F5F5" />
+
+                <!-- Quantity and Unit Price -->
+                <Grid Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="QUANTITY" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="txtQuantity" Style="{StaticResource ModernTextBox}"
+                                 Text="1" PreviewTextInput="NumberOnly_PreviewTextInput" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="UNIT PRICE (ISK)" Style="{StaticResource FieldLabel}" />
+                        <TextBox x:Name="txtUnitPrice" Style="{StaticResource ModernTextBox}"
+                                 Text="0" PreviewTextInput="DecimalOnly_PreviewTextInput" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Total Price (calculated) -->
+                <Border Background="#FFF8E1" CornerRadius="8" Padding="12,8" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Total Value:" FontWeight="SemiBold" Foreground="#F57F17"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="txtTotalValue" Grid.Column="1" Text="ISK 0.00"
+                                   FontSize="16" FontWeight="Bold" Foreground="#E65100"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Location -->
+                <TextBlock Text="STORAGE LOCATION" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="cmbLocation" Style="{StaticResource ModernComboBox}"
+                          DisplayMemberPath="LocationName"
+                          SelectedValuePath="LocationID" />
+
+                <!-- Invoice Number -->
+                <TextBlock Text="INVOICE / PO NUMBER" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="txtInvoiceNo" Style="{StaticResource ModernTextBox}"
+                         PlaceholderText="Enter invoice or PO number" />
+
+                <!-- Transaction Date -->
+                <TextBlock Text="TRANSACTION DATE" Style="{StaticResource FieldLabel}" />
+                <DatePicker x:Name="dpTransactionDate" Style="{StaticResource ModernDatePicker}"
+                            SelectedDate="{x:Static sys:DateTime.Today}"
+                            xmlns:sys="clr-namespace:System;assembly=mscorlib" />
+
+                <!-- Remarks -->
+                <TextBlock Text="REMARKS" Style="{StaticResource FieldLabel}" />
+                <TextBox x:Name="txtRemarks" Style="{StaticResource ModernTextBox}"
+                         Height="70" TextWrapping="Wrap" AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         PlaceholderText="Optional remarks or notes" />
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Border Grid.Row="2" Background="#F5F5F5" Padding="24,12" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="❌ Cancel" Style="{StaticResource DangerButton}"
+                        Click="BtnCancel_Click" />
+                <Button Content="✅ Save Stock IN" Style="{StaticResource GreenButton}"
+                        Click="BtnSave_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

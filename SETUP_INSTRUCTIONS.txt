@@ -1,0 +1,190 @@
+================================================================
+  EMBASSY OF INDIA, REYKJAVIK
+  DIGITAL STOCK REGISTERS — SETUP & INSTALLATION GUIDE
+================================================================
+
+APPLICATION DETAILS
+-------------------
+Name    : Embassy of India, Reykjavik — Digital Stock Registers
+Version : 1.0.0
+Platform: Windows 10 / 11 (64-bit)
+Runtime : .NET 8 (Windows)
+
+================================================================
+STEP 1 — PREREQUISITES (Install once on the PC)
+================================================================
+
+1. Install .NET 8 Runtime (Windows Desktop):
+   - Download from: https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+   - Choose: ".NET Desktop Runtime 8.x.x" → Windows x64
+   - Run the installer and follow on-screen instructions.
+
+2. Install Visual Studio 2022 Community (FREE):
+   - Download from: https://visualstudio.microsoft.com/vs/community/
+   - During install, select workload: ".NET Desktop Development"
+   - This includes all required tools (C#, WPF, NuGet).
+
+================================================================
+STEP 2 — ADD THE EMBASSY EMBLEM IMAGE
+================================================================
+
+The application is designed to show India's national emblem logo.
+
+1. Copy your emblem image file (PNG format, named emblem.png) to:
+   [ProjectFolder]\Resources\Images\emblem.png
+
+2. The attached image from this conversation can be saved as:
+   emblem.png  (size: ideally 200x200 pixels or larger)
+
+3. If the image is not present, the app will show "🦁" emoji instead.
+   The application will still work perfectly without the image.
+
+4. To set the image in Visual Studio:
+   - Right-click "emblem.png" in Solution Explorer
+   - Properties → Build Action → "Resource"
+
+================================================================
+STEP 3 — OPEN PROJECT IN VISUAL STUDIO 2022
+================================================================
+
+1. Open Visual Studio 2022
+2. Click "Open a project or solution"
+3. Navigate to: [Location]\EmbassyStockRegister\
+4. Select: EmbassyStockRegister.csproj
+5. Click Open
+
+================================================================
+STEP 4 — RESTORE NUGET PACKAGES
+================================================================
+
+Visual Studio will auto-restore packages. If not:
+
+1. Right-click solution in Solution Explorer
+2. Click "Restore NuGet Packages"
+
+Packages installed automatically:
+- Microsoft.EntityFrameworkCore.Sqlite   (Database)
+- Microsoft.EntityFrameworkCore.Tools    (DB Tools)
+- ZXing.Net                              (Barcode)
+- ZXing.Net.Bindings.Windows.Compatibility
+- ClosedXML                              (Excel Export)
+- MaterialDesignThemes                   (Modern UI)
+- MaterialDesignColors
+
+================================================================
+STEP 5 — BUILD AND RUN
+================================================================
+
+1. In Visual Studio, press F5 (or click ▶ Start)
+   OR press Ctrl+Shift+B to Build only.
+
+2. The database (StockRegister.db) will be created automatically at:
+   C:\Users\[YourUsername]\AppData\Roaming\EmbassyStockRegister\
+
+3. The LOGIN SCREEN will appear.
+
+================================================================
+DEFAULT LOGIN CREDENTIALS
+================================================================
+
+   Username : admin
+   Password : admin123
+
+   ⚠️ Change the password after first login (Settings → Change Password)
+
+================================================================
+STEP 6 — CREATE WINDOWS INSTALLER (Optional)
+================================================================
+
+To deploy on other PCs without Visual Studio:
+
+1. Download Inno Setup (Free): https://jrsoftware.org/isdl.php
+2. Build the project in RELEASE mode:
+   - Top bar: Change "Debug" to "Release"
+   - Press Ctrl+Shift+B
+3. Output will be in: bin\Release\net8.0-windows\
+4. Use Inno Setup to package that folder as an installer .exe
+
+Alternatively, publish as a self-contained app:
+   - Right-click project → Publish
+   - Target: Folder
+   - Self-contained: Yes
+   - Target Runtime: win-x64
+
+================================================================
+DATABASE LOCATION
+================================================================
+
+The SQLite database file is stored at:
+C:\Users\[Username]\AppData\Roaming\EmbassyStockRegister\StockRegister.db
+
+BACKUP: Copy this file regularly to a USB drive or shared location.
+RESTORE: Replace the file with your backup copy.
+
+To view/edit the DB directly, use:
+   - DB Browser for SQLite (free): https://sqlitebrowser.org/
+
+================================================================
+FEATURES OVERVIEW
+================================================================
+
+✅ 5 Stock Registers:
+   1. Kitchen Consumables
+   2. Toilet Consumables
+   3. Stationary
+   4. Furniture & Fixture (Fixed Assets)
+   5. Computer & Peripherals (Digital Assets)
+
+✅ Add/Issue Stock with barcode
+✅ Real-time low stock alerts on Dashboard
+✅ Global search across all registers
+✅ 5 Report types with Excel export & Print
+✅ Persons Master (add when new staff joins)
+✅ Locations Master (add new rooms/offices)
+✅ Items Master (add new items anytime)
+
+================================================================
+ADDING NEW ITEMS / PERSONS / LOCATIONS
+================================================================
+
+Items Master:
+   Sidebar → Items Master → [+ Add New Item] button
+
+Persons Master (new staff joining):
+   Sidebar → Persons → [+ Add New Person] → fill form → Save
+   To deactivate departing staff: uncheck "Active" checkbox
+
+Locations Master (new room/office identified):
+   Sidebar → Locations → [+ Add New Location] → Save
+
+================================================================
+TROUBLESHOOTING
+================================================================
+
+Problem: App doesn't start / crashes on launch
+Solution: Ensure .NET 8 Desktop Runtime is installed (Step 1)
+
+Problem: "Database error" on first launch
+Solution: Check write permissions on AppData folder. Run as Admin.
+
+Problem: Emblem not showing
+Solution: Add emblem.png to Resources\Images\ folder (Step 2)
+
+Problem: Excel export not working
+Solution: Ensure ClosedXML NuGet package is installed. Restore packages.
+
+Problem: "Could not load file or assembly" error
+Solution: Restore NuGet packages (Step 4), then rebuild.
+
+================================================================
+SUPPORT
+================================================================
+
+For technical issues or enhancements, contact your IT support.
+The source code is in: EmbassyStockRegister\ folder.
+
+================================================================
+  Government of India | Ministry of External Affairs
+  Embassy of India, Reykjavik, Iceland
+  Satyamev Jayate — सत्यमेव जयते
+================================================================

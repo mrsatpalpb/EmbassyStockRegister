@@ -1,0 +1,207 @@
+<Window x:Class="EmbassyStockRegister.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:EmbassyStockRegister.ViewModels"
+        Title="Embassy of India, Reykjavik - Stock Register"
+        Width="480" Height="640"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.DataContext>
+        <vm:LoginViewModel />
+    </Window.DataContext>
+
+    <Border CornerRadius="16" ClipToBounds="True">
+        <Grid>
+            <!-- Navy Background -->
+            <Border>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#1A237E" Offset="0" />
+                        <GradientStop Color="#283593" Offset="0.5" />
+                        <GradientStop Color="#0D1B6E" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!-- Decorative circles -->
+            <Ellipse Width="300" Height="300" HorizontalAlignment="Right" VerticalAlignment="Top"
+                     Margin="0,-100,-100,0" Fill="#11FFFFFF" />
+            <Ellipse Width="200" Height="200" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                     Margin="-80,0,0,-80" Fill="#11FFFFFF" />
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" /> <!-- Tricolor top bar -->
+                    <RowDefinition Height="*" />    <!-- Main content -->
+                    <RowDefinition Height="Auto" /> <!-- Tricolor bottom bar -->
+                </Grid.RowDefinitions>
+
+                <!-- Top Tricolor Bar -->
+                <Border Grid.Row="0" Height="5" Background="{StaticResource TricolorGradientBrush}" />
+
+                <!-- Main Content -->
+                <StackPanel Grid.Row="1" Margin="48,24,48,24" VerticalAlignment="Center">
+
+                    <!-- Embassy Emblem -->
+                    <Border Width="90" Height="90" CornerRadius="45"
+                            HorizontalAlignment="Center" Margin="0,0,0,12">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#FFFDE7" Offset="0" />
+                                <GradientStop Color="#FFF9C4" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Image x:Name="EmblemImage" Width="70" Height="70"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"
+                               RenderOptions.BitmapScalingMode="HighQuality">
+                            <Image.Style>
+                                <Style TargetType="Image">
+                                    <Style.Triggers>
+                                        <Trigger Property="Source" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Hidden" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Image.Style>
+                        </Image>
+                        <!-- Fallback emblem text -->
+                        <Border.Child>
+                            <Grid>
+                                <Image x:Name="EmblemImg" Width="70" Height="70"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock Text="🦁" FontSize="36"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           x:Name="EmblemFallback" Visibility="Visible" />
+                            </Grid>
+                        </Border.Child>
+                    </Border>
+
+                    <!-- Embassy Title -->
+                    <TextBlock Text="Embassy of India"
+                               FontSize="22" FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               LetterSpacing="1" />
+
+                    <TextBlock Text="Reykjavik, Iceland"
+                               FontSize="14"
+                               Foreground="#FF9933"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               Margin="0,2,0,0" />
+
+                    <!-- Divider -->
+                    <Border Height="1" Background="#33FFFFFF" Margin="0,16,0,16" />
+
+                    <TextBlock Text="Digital Stock Registers"
+                               FontSize="15"
+                               Foreground="#BBDEFB"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"
+                               FontStyle="Italic"
+                               Margin="0,0,0,24" />
+
+                    <!-- Login Form Card -->
+                    <Border Background="#15FFFFFF" CornerRadius="12" Padding="28,24">
+                        <StackPanel>
+                            <TextBlock Text="Sign In to Continue"
+                                       FontSize="13"
+                                       Foreground="#90FFFFFF"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,20" />
+
+                            <!-- Username -->
+                            <TextBlock Text="USERNAME" FontSize="11" FontWeight="Bold"
+                                       Foreground="#90FFFFFF" Margin="0,0,0,6"
+                                       LetterSpacing="1" />
+                            <TextBox x:Name="txtUsername"
+                                     Style="{StaticResource LoginTextBox}"
+                                     Text="{Binding Username, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <!-- Password -->
+                            <TextBlock Text="PASSWORD" FontSize="11" FontWeight="Bold"
+                                       Foreground="#90FFFFFF" Margin="0,8,0,6"
+                                       LetterSpacing="1" />
+                            <PasswordBox x:Name="txtPassword"
+                                         Style="{StaticResource LoginPasswordBox}"
+                                         PasswordChar="●" />
+
+                            <!-- Error Message -->
+                            <TextBlock x:Name="txtError"
+                                       Text="{Binding ErrorMessage}"
+                                       Foreground="#FF6B6B"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,4,0,4"
+                                       Visibility="{Binding ErrorMessage, Converter={x:Null}}" />
+
+                            <!-- Login Button -->
+                            <Button x:Name="btnLogin"
+                                    Content="🔑  LOGIN"
+                                    FontSize="14" FontWeight="Bold"
+                                    Margin="0,16,0,0" Height="44"
+                                    Cursor="Hand"
+                                    Click="BtnLogin_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="border" CornerRadius="8"
+                                                Padding="16,10">
+                                            <Border.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#FF9933" Offset="0" />
+                                                    <GradientStop Color="#E65100" Offset="1" />
+                                                </LinearGradientBrush>
+                                            </Border.Background>
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="border" Property="Opacity" Value="0.9" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="border" Property="RenderTransform">
+                                                    <Setter.Value>
+                                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97" />
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <Button.Foreground>
+                                    <SolidColorBrush Color="White" />
+                                </Button.Foreground>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Move/Close buttons -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+                        <Button Content="✕ Close" Foreground="#90FFFFFF"
+                                Background="Transparent" BorderThickness="0"
+                                FontSize="12" Cursor="Hand"
+                                Click="BtnClose_Click" />
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!-- Bottom Tricolor Bar -->
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="© Embassy of India, Reykjavik | Digital Stock Management System"
+                               FontSize="10" Foreground="#60FFFFFF"
+                               HorizontalAlignment="Center"
+                               Margin="0,8,0,8" />
+                    <Border Height="5" Background="{StaticResource TricolorGradientBrush}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
